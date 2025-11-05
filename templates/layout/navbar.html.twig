@@ -1,0 +1,28 @@
+<nav class="navbar">
+  <ul>
+    <li><a href="{{ path('app_home_presentacion') }}">Inicio</a></li>
+
+    {# Links visibles solo para usuarios logueados #}
+    {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+      <li><a href="{{ path('app_perfil') }}">Mi Perfil</a></li>
+    {% endif %}
+
+    {# Links exclusivos para administradores #}
+    {% if is_granted('ROLE_ADMIN') %}
+      <li><a href="{{ path('admin_dashboard') }}">Panel Admin</a></li>
+      <li><a href="{{ path('admin_usuarios') }}">Gestión Usuarios</a></li>
+    {% endif %}
+
+    {# Links exclusivos para veterinarios #}
+    {% if is_granted('ROLE_VETERINARIO') %}
+      <li><a href="{{ path('mascota_index') }}">Mascotas</a></li>
+      <li><a href="{{ path('tratamiento_index') }}">Tratamientos</a></li>
+    {% endif %}
+
+    {# Links exclusivos para clientes #}
+    {% if is_granted('ROLE_CLIENTE') %}
+      <li><a href="{{ path('mis_mascotas') }}">Mis Mascotas</a></li>
+      <li><a href="{{ path('mis_turnos') }}">Mis Turnos</a></li>
+    {% endif %}
+  </ul>
+</nav>

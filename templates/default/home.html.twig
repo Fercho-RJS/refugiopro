@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inicio - SanFix{% endblock %}
+
+{% block body %}
+  <div class="container mt-4">
+
+    {# Navbar compartida #}
+    {% include 'layout/navbar.html.twig' %}
+
+    <header class="text-center my-5">
+      <h1>Bienvenido a <span style="color:#ffd000;">SanFix</span></h1>
+      <p class="lead">Informática & Soporte Técnico</p>
+    </header>
+
+    <section class="row">
+      <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h5 class="card-title">Servicios</h5>
+            <p class="card-text">
+              Reparación de PC, notebooks y dispositivos móviles.
+            </p>
+            <a href="#" class="btn btn-primary">Ver más</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h5 class="card-title">Soporte Técnico</h5>
+            <p class="card-text">
+              Atención personalizada para empresas y particulares.
+            </p>
+            <a href="#" class="btn btn-primary">Solicitar soporte</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h5 class="card-title">Contacto</h5>
+            <p class="card-text">
+              ¿Tenés dudas? Comunicate con nosotros.
+            </p>
+            <a href="#" class="btn btn-primary">Contactar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {# Ejemplo de contenido dinámico según rol #}
+    <section class="mt-5">
+      {% if is_granted('ROLE_ADMIN') %}
+        <div class="alert alert-warning">
+          <strong>Panel de administración:</strong> Acceso rápido a usuarios y configuraciones.
+          <a href="#" class="btn btn-sm btn-dark">Ir al panel</a>
+        </div>
+      {% elseif is_granted('ROLE_CLIENTE') %}
+        <div class="alert alert-info">
+          <strong>Bienvenido cliente:</strong> Revisá tus mascotas y tratamientos.
+          <a href="#" class="btn btn-sm btn-primary">Ver mis mascotas</a>
+        </div>
+      {% elseif is_granted('ROLE_VETERINARIO') %}
+        <div class="alert alert-success">
+          <strong>Bienvenido veterinario:</strong> Gestioná tratamientos y medicamentos.
+          <a href="#" class="btn btn-sm btn-success">Ver tratamientos</a>
+        </div>
+      {% else %}
+        <div class="alert alert-secondary">
+          <strong>Visitante:</strong> Registrate para acceder a más funciones.
+          <a href="#" class="btn btn-sm btn-outline-secondary">Registrarse</a>
+        </div>
+      {% endif %}
+    </section>
+
+  </div>
+{% endblock %}
